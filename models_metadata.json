@@ -1,0 +1,122 @@
+{
+  "clinical": {
+    "name": "Clinical Random Forest",
+    "description": "14 clinical biomarkers only. High accuracy baseline. No miRNA required.",
+    "features": [
+      "ldl_cholesterol",
+      "triglycerides",
+      "hba1c",
+      "fasting_glucose",
+      "hdl_cholesterol",
+      "bmi",
+      "systolic_bp",
+      "crp",
+      "metabolic_risk_score",
+      "cardiovascular_risk_score",
+      "health_score",
+      "nutrient_score",
+      "biomarkers_out_of_range",
+      "biomarker_abnormal_rate"
+    ],
+    "n_features": 14,
+    "mirna_importance_pct": 0.0,
+    "roc_auc": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "cv_auc": 0.9999,
+    "cv_std": 0.0001
+  },
+  "mirna": {
+    "name": "miRNA-Aware XGBoost",
+    "description": "Research-calibrated miRNA. miR-33 DOWNREGULATED in MetSyn (PMC8492848). miR-34a strongest signal (log2FC=3.29, PMC12670128).",
+    "features": [
+      "ldl_cholesterol",
+      "triglycerides",
+      "hba1c",
+      "fasting_glucose",
+      "hdl_cholesterol",
+      "bmi",
+      "systolic_bp",
+      "crp",
+      "metabolic_risk_score",
+      "cardiovascular_risk_score",
+      "health_score",
+      "nutrient_score",
+      "biomarkers_out_of_range",
+      "biomarker_abnormal_rate",
+      "miR_122",
+      "miR_33",
+      "miR_21",
+      "miR_103",
+      "miR_34a",
+      "mir_composite_score"
+    ],
+    "n_features": 20,
+    "mirna_thresholds": {
+      "miR_122": {
+        "cutoff": 1.5,
+        "direction": "above"
+      },
+      "miR_33": {
+        "cutoff": 0.9,
+        "direction": "below"
+      },
+      "miR_21": {
+        "cutoff": 1.5,
+        "direction": "above"
+      },
+      "miR_103": {
+        "cutoff": 1.4,
+        "direction": "above"
+      },
+      "miR_34a": {
+        "cutoff": 1.5,
+        "direction": "above"
+      }
+    },
+    "roc_auc": 1.0,
+    "f1": 0.9977,
+    "accuracy": 0.9977,
+    "precision": 0.9969,
+    "recall": 0.9985,
+    "cv_auc": 1.0,
+    "cv_std": 0.0,
+    "mirna_importance_pct": 14.7
+  },
+  "ensemble": {
+    "name": "Combined Ensemble",
+    "description": "35% Clinical RF + 65% miRNA XGBoost. Recommended for full lab panel.",
+    "features": [
+      "ldl_cholesterol",
+      "triglycerides",
+      "hba1c",
+      "fasting_glucose",
+      "hdl_cholesterol",
+      "bmi",
+      "systolic_bp",
+      "crp",
+      "metabolic_risk_score",
+      "cardiovascular_risk_score",
+      "health_score",
+      "nutrient_score",
+      "biomarkers_out_of_range",
+      "biomarker_abnormal_rate",
+      "miR_122",
+      "miR_33",
+      "miR_21",
+      "miR_103",
+      "miR_34a",
+      "mir_composite_score"
+    ],
+    "n_features": 20,
+    "roc_auc": 1.0,
+    "f1": 0.9977,
+    "accuracy": 0.9977,
+    "precision": 0.9969,
+    "recall": 0.9985,
+    "blend": "35% Clinical RF + 65% miRNA XGBoost",
+    "mirna_importance_pct": 9.6
+  }
+}
